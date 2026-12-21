@@ -1,0 +1,5 @@
+/battery-monitor
+/data
+/data.before-app-*/
+/.build/
+.DS_Store

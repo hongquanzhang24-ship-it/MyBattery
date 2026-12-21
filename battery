@@ -1,0 +1,59 @@
+#!/bin/zsh
+set -eu
+ROOT=${0:A:h}
+cd "$ROOT"
+BIN="$ROOT/battery-monitor"
+APP="$ROOT/.build/MyBattery.app"
+INSTALLED="$HOME/Applications/MyBattery.app"
+command=${1:-status}
+
+build() {
+  mkdir -p .build "$APP/Contents/MacOS" "$APP/Contents/Resources"
+  local -a flags
+  flags=(-swift-version 5 -target "$(uname -m)-apple-macosx13.0" -Osize -whole-module-optimization
+         -Xlinker -dead_strip -module-cache-path "$ROOT/.build/module-cache")
+  xcrun swiftc "${flags[@]}" -D CLI Sources/Core/*.swift Sources/CLI/*.swift -o .build/battery-monitor
+  xcrun swiftc "${flags[@]}" Sources/Core/*.swift Sources/App/*.swift -o .build/MyBattery
+  /usr/bin/strip -x .build/MyBattery .build/battery-monitor
+  mv .build/battery-monitor "$BIN"
+  mv .build/MyBattery "$APP/Contents/MacOS/MyBattery"
+  cp Sources/App/Info.plist "$APP/Contents/"
+  cp Sources/App/MyBattery.icns "$APP/Contents/Resources/"
+  /usr/bin/codesign --force --sign - --timestamp=none "$APP"
+  /usr/bin/codesign --verify --strict "$APP"
+  echo "编译完成：$APP"
+}
+
+install_app() {
+  if [[ -e "$INSTALLED" ]]; then
+    [[ "$(/usr/bin/plutil -extract CFBundleIdentifier raw "$INSTALLED/Contents/Info.plist")" == local.mybattery.menubar ]] ||
+      { print -u2 '同名应用已存在，已取消安装。'; return 1; }
+  fi
+  local state=$("$BIN" status)
+  if [[ "$state" == *监控运行中* ]]; then
+    print -u2 '请先执行 ./battery stop 保存并结束当前记录。'
+    return 1
+  fi
+  mkdir -p "$HOME/Applications"
+  "$BIN" install-data
+  /usr/bin/ditto "$APP" "$INSTALLED"
+  /usr/bin/codesign --verify --strict "$INSTALLED"
+  echo "已安装：$INSTALLED"
+}
+
+case "$command" in
+  build) build ;;
+  install)
+    if [[ ! -x "$BIN" || ! -d "$APP" ]]; then build; fi
+    install_app ;;
+  start|open)
+    if [[ ! -d "$INSTALLED" ]]; then "$ROOT/battery" install; fi
+    /usr/bin/open "$INSTALLED" ;;
+  run|stop|status|summary|self-test|backfill-version)
+    if [[ ! -x "$BIN" ]]; then build; fi
+    shift || true
+    exec "$BIN" "$command" "$@" ;;
+  *)
+    echo '用法：./battery {build|install|start|run|stop|status|summary|self-test|backfill-version}'
+    exit 2 ;;
+esac

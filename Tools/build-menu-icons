@@ -1,0 +1,7 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h:h}"
+mkdir -p .build/previews
+xcrun swiftc -swift-version 5 -target "$(uname -m)-apple-macosx13.0" -module-cache-path .build/module-cache \
+  Sources/App/Meter.swift Tools/MenuIcons/*.swift -o .build/menu-icons
+.build/menu-icons .build/previews
