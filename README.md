@@ -6,8 +6,10 @@ MyBattery 是一款原生 macOS 菜单栏应用，专门记录电池供电时的
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
-    <img src="docs/images/overview.png" width="32%" alt="耗电概览，显示上次充电后的累计亮屏时长、耗电量和每 1% 电量可用的分钟数">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/overview.png">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.gif">
+    <img src="docs/images/overview.gif" width="32%" alt="耗电概览展开和收起时，菜单栏图标在三根斜柱与交叉符号之间切换">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/history-dark.png">
@@ -19,7 +21,7 @@ MyBattery 是一款原生 macOS 菜单栏应用，专门记录电池供电时的
   </picture>
 </p>
 
-<p align="center"><sub>耗电概览 · 最近记录 · macOS 版本对比（示例数据）</sub></p>
+<p align="center"><sub>耗电概览开合动效 · 最近记录 · macOS 版本对比（示例数据）</sub></p>
 
 ## 日常使用
 
