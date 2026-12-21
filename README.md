@@ -2,6 +2,25 @@
 
 MyBattery 是一款原生 macOS 菜单栏应用，专门记录电池供电时的亮屏时长和耗电。使用 Swift、AppKit、IOKit 和 ServiceManagement，无第三方依赖。支持 macOS 13 及以上版本，日常使用无需打开终端。
 
+## 界面预览
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
+    <img src="docs/images/overview.png" width="32%" alt="耗电概览，显示上次充电后的累计亮屏时长、耗电量和每 1% 电量可用的分钟数">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/history-dark.png">
+    <img src="docs/images/history.png" width="32%" alt="最近记录，列出每段亮屏的开始时间、时长和电量变化">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/versions-dark.png">
+    <img src="docs/images/versions.png" width="32%" alt="macOS 版本对比，按系统版本和构建号比较每 1% 电量的平均亮屏时长">
+  </picture>
+</p>
+
+<p align="center"><sub>耗电概览 · 最近记录 · macOS 版本对比（示例数据）</sub></p>
+
 ## 日常使用
 
 双击 `~/Applications/MyBattery.app`。菜单栏图标用三根高低不同的斜柱表示正在统计，两根等高斜柱表示等待记录。悬停可查看记录状态、电量和供电方式。Dock 中没有常驻图标。
